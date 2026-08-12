@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-Week Muscle Gain Plan — Home & Indian Diet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #D4537E; --rose-light: #FBEAF0; --rose-mid: #F4C0D1; --rose-dark: #72243E;
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #9FE1CB; --teal-dark: #085041;
+    --amber: #BA7517; --amber-light: #FAEEDA; --amber-mid: #FAC775; --amber-dark: #633806;
+    --coral: #D85A30; --coral-light: #FAECE7;
+    --purple-light: #EEEDFE; --purple: #7F77DD; --purple-dark: #3C3489;
+    --bg: #FFFDF9;
+    --surface: #F7F4EF;
+    --card: #FFFFFF;
+    --text: #1C1A16;
+    --muted: #6B6760;
+    --border: rgba(28,26,22,0.1);
+    --border-strong: rgba(28,26,22,0.18);
+    --radius: 12px;
+    --radius-lg: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: linear-gradient(135deg, #2C1A24 0%, #1A2C26 100%);
+    color: #fff;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(212,83,126,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 40%, rgba(29,158,117,0.15) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  header .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: .6rem;
+  }
+  header h1 em { color: #F4C0D1; font-style: italic; }
+  header p { color: rgba(255,255,255,0.65); font-size: 14px; max-width: 520px; margin: 0 auto 1.5rem; }
+
+  .profile-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 500;
+    padding: 5px 14px; border-radius: 20px;
+    border: 0.5px solid rgba(255,255,255,0.2);
+  }
+  .pill-rose { background: rgba(212,83,126,0.2); color: #F4C0D1; }
+  .pill-teal { background: rgba(29,158,117,0.2); color: #9FE1CB; }
+  .pill-amber { background: rgba(186,117,23,0.2); color: #FAC775; }
+
+  /* ---- NAV TABS ---- */
+  nav.main-nav {
+    background: var(--card);
+    border-bottom: 0.5px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: center;
+  }
+  .nav-tab {
+    padding: .9rem 1.8rem; font-size: 13px; font-weight: 500;
+    color: var(--muted); cursor: pointer;
+    border: none; background: none;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--rose); border-bottom-color: var(--rose); }
+
+  /* ---- MAIN LAYOUT ---- */
+  main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .section-header { margin-bottom: 1.75rem; }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; font-weight: 400; color: var(--text);
+    margin-bottom: .25rem;
+  }
+  .section-header p { font-size: 14px; color: var(--muted); }
+
+  /* ---- WEEK SELECTOR ---- */
+  .week-selector {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .week-btn {
+    font-size: 13px; font-weight: 500;
+    padding: 6px 18px; border-radius: 24px;
+    border: 0.5px solid var(--border-strong);
+    background: var(--card); color: var(--muted);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .week-btn:hover { border-color: var(--rose); color: var(--rose); }
+  .week-btn.active {
+    background: var(--rose-light); color: var(--rose-dark);
+    border-color: var(--rose-mid);
+  }
+
+  /* ---- PHASE BANNER ---- */
+  .phase-banner {
+    background: linear-gradient(135deg, var(--rose-light) 0%, #fff5f8 100%);
+    border: 0.5px solid var(--rose-mid); border-radius: var(--radius);
+    padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+  }
+  .phase-banner .phase-label {
+    font-size: 11px; font-weight: 500; color: var(--rose);
+    text-transform: uppercase; letter-spacing: .07em; margin-bottom: 3px;
+  }
+  .phase-banner .phase-text { font-size: 14px; color: var(--rose-dark); font-weight: 500; }
+  .phase-banner .phase-days { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ---- WORKOUT CARDS ---- */
+  .workout-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); margin-bottom: 1rem;
+    overflow: hidden; transition: box-shadow .2s;
+  }
+  .workout-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+  .wc-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem; cursor: pointer; user-select: none;
+  }
+  .wc-head:hover { background: var(--surface); }
+  .wc-left { display: flex; align-items: center; gap: 12px; }
+  .wc-accent { width: 4px; height: 40px; border-radius: 4px; flex-shrink: 0; }
+  .accent-rose { background: var(--rose); }
+  .accent-teal { background: #1D9E75; }
+  .accent-amber { background: var(--amber); }
+  .wc-title { font-size: 15px; font-weight: 500; }
+  .wc-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .wc-toggle {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 0.5px solid var(--border); background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--muted); transition: transform .25s, background .2s;
+    flex-shrink: 0;
+  }
+  .wc-toggle.open { transform: rotate(180deg); background: var(--rose-light); color: var(--rose); }
+
+  .wc-body { display: none; padding: 0 1.25rem 1.25rem; border-top: 0.5px solid var(--border); }
+  .wc-body.open { display: block; }
+
+  .warmup-row, .cooldown-row {
+    padding: .6rem 0; font-size: 13px; color: var(--muted);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .warmup-row strong, .cooldown-row strong {
+    color: var(--text); white-space: nowrap; font-weight: 500;
+  }
+
+  .exercise-table { width: 100%; margin: .5rem 0; border-collapse: collapse; }
+  .exercise-table thead th {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); font-weight: 500; text-align: left;
+    padding: .5rem 0; border-bottom: 0.5px solid var(--border);
+  }
+  .exercise-table tbody tr { border-bottom: 0.5px solid var(--border); }
+  .exercise-table tbody tr:last-child { border-bottom: none; }
+  .exercise-table td { padding: .65rem 0; vertical-align: top; }
+  .ex-name { font-size: 13px; font-weight: 500; }
+  .ex-cue { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+  .sets-badge {
+    font-size: 11px; font-weight: 500;
+    background: var(--rose-light); color: var(--rose-dark);
+    padding: 3px 10px; border-radius: 8px; white-space: nowrap;
+    display: inline-block;
+  }
+
+  /* ---- MACRO CARDS ---- */
+  .macro-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.25rem 0; }
+  .macro-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.25rem; text-align: center;
+  }
+  .macro-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; font-weight: 400;
+  }
+  .macro-unit { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+  /* ---- CALORIE BANNER ---- */
+  .info-banner {
+    border-radius: var(--radius); padding: .9rem 1.25rem;
+    font-size: 13px; line-height: 1.6; margin: 1rem 0;
+  }
+  .info-teal { background: var(--teal-light); border: 0.5px solid var(--teal-mid); color: var(--teal-dark); }
+  .info-amber { background: var(--amber-light); border: 0.5px solid var(--amber-mid); color: var(--amber-dark); }
+  .info-rose { background: var(--rose-light); border: 0.5px solid var(--rose-mid); color: var(--rose-dark); }
+
+  /* ---- MEAL TIMELINE ---- */
+  .meal-timeline { position: relative; padding-left: 2rem; margin: 1.5rem 0; }
+  .meal-timeline::before {
+    content: ''; position: absolute; left: 9px; top: 6px;
+    bottom: 10px; width: 1.5px;
+    background: linear-gradient(to bottom, var(--rose), var(--teal), var(--amber));
+    opacity: .3;
+  }
+  .meal-item { position: relative; margin-bottom: 1.5rem; }
+  .meal-dot {
+    position: absolute; left: -2rem; top: 5px;
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+  .dot-rose { background: var(--rose); }
+  .dot-teal { background: #1D9E75; }
+  .dot-amber { background: var(--amber); }
+  .dot-purple { background: var(--purple); }
+
+  .meal-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: .85rem 1.1rem;
+    transition: box-shadow .2s;
+  }
+  .meal-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .meal-time { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  .meal-name { font-size: 14px; font-weight: 500; margin: .2rem 0; }
+  .meal-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .meal-macro-badge {
+    display: inline-block; margin-top: .4rem;
+    font-size: 11px; background: var(--teal-light); color: var(--teal-dark);
+    padding: 3px 10px; border-radius: 8px; font-weight: 500;
+  }
+
+  /* ---- PROTEIN GRID ---- */
+  .protein-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 1rem 0; }
+  .protein-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: .85rem 1rem;
+  }
+  .protein-name { font-size: 13px; font-weight: 500; }
+  .protein-g {
+    display: inline-block; margin: .3rem 0;
+    font-size: 11px; background: var(--rose-light); color: var(--rose-dark);
+    padding: 2px 8px; border-radius: 6px; font-weight: 500;
+  }
+  .protein-note { font-size: 12px; color: var(--muted); }
+
+  /* ---- TIPS ---- */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 1rem; }
+  .tip-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.25rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .tip-icon { font-size: 22px; margin-bottom: .5rem; }
+  .tip-title { font-size: 14px; font-weight: 500; margin-bottom: .3rem; }
+  .tip-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ---- PROGRESS BARS ---- */
+  .pb-section { margin: 1.5rem 0; }
+  .pb-item { margin-bottom: 1.1rem; }
+  .pb-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .pb-label { font-weight: 500; }
+  .pb-tag { color: var(--muted); font-size: 12px; }
+  .pb-track {
+    height: 7px; background: var(--surface); border-radius: 4px;
+    border: 0.5px solid var(--border); overflow: hidden;
+  }
+  .pb-fill { height: 100%; border-radius: 4px; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center; padding: 2.5rem 1.5rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 12px; color: var(--muted);
+    background: var(--surface);
+  }
+  footer strong { color: var(--rose); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .macro-row { grid-template-columns: 1fr 1fr; }
+    .macro-row .macro-card:last-child { grid-column: span 2; }
+    header { padding: 2rem 1rem 1.75rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .nav-tab { padding: .75rem 1rem; font-size: 12px; }
+    .wc-head { padding: .85rem 1rem; }
+    .wc-body { padding: 0 1rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Personalized · Home-Based · Indian Diet</div>
+  <h1>Your 6-Week <em>Muscle Gain</em> Plan</h1>
+  <p>Designed for a 20-year-old beginner targeting glutes, thighs & chest — no equipment, full Indian diet.</p>
+  <div class="profile-pills">
+    <span class="pill pill-rose">Female · 20 yrs · 40 kg · 5.4ft</span>
+    <span class="pill pill-teal">Beginner Level</span>
+    <span class="pill pill-amber">~1800–2000 kcal/day</span>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <button class="nav-tab active" onclick="switchPanel('workout', this)">Workout Plan</button>
+  <button class="nav-tab" onclick="switchPanel('diet', this)">Diet Plan</button>
+  <button class="nav-tab" onclick="switchPanel('advice', this)">Tips & Recovery</button>
+</nav>
+
+<main>
+
+  <!-- ========== WORKOUT PANEL ========== -->
+  <div id="panel-workout" class="panel active">
+    <div class="section-header">
+      <h2>6-Week Home Workout Plan</h2>
+      <p>3–4 days/week · Bodyweight & household items · Glutes, Thighs, Chest</p>
+    </div>
+
+    <div class="week-selector">
+      <button class="week-btn active" onclick="selectWeek(1,this)">Weeks 1–2 · Foundation</button>
+      <button class="week-btn" onclick="selectWeek(2,this)">Weeks 3–4 · Build</button>
+      <button class="week-btn" onclick="selectWeek(3,this)">Weeks 5–6 · Peak</button>
+    </div>
+
+    <div id="week-content"></div>
+  </div>
+
+  <!-- ========== DIET PANEL ========== -->
+  <div id="panel-diet" class="panel">
+    <div class="section-header">
+      <h2>Indian Diet Plan for Muscle Gain</h2>
+      <p>High-protein · Caloric surplus · 5 meals/day · Indian ingredients</p>
+    </div>
+
+    <div class="info-banner info-teal">
+      <strong>Daily Target:</strong> 1800–2000 kcal/day — approximately 350–400 kcal above your estimated maintenance of ~1450 kcal. This surplus is calibrated to support lean muscle growth at your current weight of 40 kg without excess fat gain.
+    </div>
+
+    <div class="macro-row">
+      <div class="macro-card">
+        <div class="macro-num" style="color:var(--rose)">100–110g</div>
+        <div class="macro-unit">Protein · 2.2g/kg body weight</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-num" style="color:#1D9E75">200–220g</div>
+        <div class="macro-unit">Carbohydrates · Energy & fuel</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-num" style="color:var(--amber)">55–65g</div>
+        <div class="macro-unit">Healthy Fats · Hormones & joints</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;margin:1.75rem 0 .5rem">Sample Daily Meal Plan</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:1rem">Click any meal card to see preparation tips.</p>
+
+    <div class="meal-timeline" id="meal-timeline"></div>
+
+    <div class="info-banner info-amber">
+      <strong>Hydration:</strong> Drink 2.5–3 litres of water every day. Have a full glass 30 min before each meal and one immediately after your workout. Coconut water post-workout is excellent for electrolytes and natural sugars. Avoid sugary drinks — they displace your caloric budget without contributing protein.
+    </div>
+
+    <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;margin:1.75rem 0 .75rem">Key Protein Sources</h3>
+    <div class="protein-grid" id="protein-grid"></div>
+  </div>
+
+  <!-- ========== ADVICE PANEL ========== -->
+  <div id="panel-advice" class="panel">
+    <div class="section-header">
+      <h2>Tips, Recovery & Mindset</h2>
+      <p>The habits that separate those who transform from those who plateau.</p>
+    </div>
+
+    <div class="tips-grid" id="tips-grid"></div>
+
+    <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;margin:2rem 0 .75rem">6-Week Progress Roadmap</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:1.25rem">What to realistically expect at each stage:</p>
+    <div class="pb-section" id="progress-bars"></div>
+
+    <div class="info-banner info-rose" style="margin-top:1rem">
+      <strong>Realistic expectations:</strong> At 40 kg with consistent training and a proper surplus, you can gain 1–2 kg of lean muscle in 6 weeks. The most visible changes will be shape, firmness, and strength — not necessarily the number on the scale. Take monthly progress photos — they tell the real story.
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p style="margin-top:.4rem">Made with <strong>♥</strong> & care</p>
+</footer>
+
+<script>
+const weekData = {
+  1: {
+    phase: "Foundation Phase",
+    desc: "Learning movement patterns, activating muscles, and building baseline strength. Every rep is about form, not speed.",
+    schedule: "Monday · Wednesday · Friday · Optional: Saturday (light walk or stretching)",
+    sessions: [
+      {
+        title: "Day A — Glutes & Thighs",
+        accent: "accent-rose",
+        warmup: "5 min: marching in place, hip circles (10 each side), leg swings (10 each), standing cat-cow (10 reps)",
+        exercises: [
+          { name: "Bodyweight Squat", sets: "3 × 12", cue: "Feet shoulder-width, chest proud, weight in heels, knees track over toes — sit back as if on a chair" },
+          { name: "Glute Bridge", sets: "3 × 15", cue: "Feet flat on floor, drive through heels, squeeze glutes hard at top and hold 1 second" },
+          { name: "Sumo Squat", sets: "3 × 12", cue: "Wide stance, toes turned out 45°, keep torso upright — feel the inner thighs engage" },
+          { name: "Reverse Lunge", sets: "3 × 10 each", cue: "Step straight back, both knees form 90°, front knee stays above ankle — control the descent" },
+          { name: "Donkey Kick (all fours)", sets: "3 × 15 each", cue: "Flex foot, kick heel toward ceiling, pause and squeeze glute at top — don't rotate the hip" },
+          { name: "Standing Hip Abduction", sets: "3 × 15 each", cue: "Hold wall for balance, lift leg directly sideways, keep hips level and toes forward" },
+        ],
+        cooldown: "3 min: standing quad stretch (30 sec each), seated pigeon pose (30 sec each), seated hamstring stretch (30 sec each)"
+      },
+      {
+        title: "Day B — Chest & Upper Body",
+        accent: "accent-teal",
+        warmup: "5 min: arm circles (small then large, 10 each), shoulder rolls, wall slides (10 reps), doorway chest opener (20 sec hold)",
+        exercises: [
+          { name: "Knee Push-Up", sets: "3 × 10", cue: "Hands wider than shoulders, lower chest to floor slowly, elbows at 45° to body — straight back from knees" },
+          { name: "Wide-Grip Knee Push-Up", sets: "3 × 10", cue: "Extra wide hand placement targets outer chest — keep core tight throughout" },
+          { name: "Incline Push-Up (hands on chair)", sets: "3 × 12", cue: "Easier angle to build strength — still fully works chest — keep body in a straight line" },
+          { name: "Superman Hold", sets: "3 × 10", cue: "Lie face down, arms forward, lift arms + legs simultaneously, squeeze glutes + back, hold 2 seconds" },
+          { name: "Tricep Dip (chair seat)", sets: "3 × 10", cue: "Hands grip front edge of chair, lower until elbows reach 90°, press back up — keep back close to chair" },
+          { name: "Plank Hold", sets: "3 × 20 sec", cue: "Straight line from head to heel, core braced, breathe normally — don't let hips sag or rise" },
+        ],
+        cooldown: "3 min: chest stretch with arms wide (20 sec), child's pose (30 sec), downward dog (30 sec)"
+      }
+    ]
+  },
+  2: {
+    phase: "Build Phase",
+    desc: "Increase volume and introduce progressive overload. Your muscles know the movements — now make them work harder with more sets and tempo changes.",
+    schedule: "Monday · Tuesday · Thursday · Saturday",
+    sessions: [
+      {
+        title: "Day A — Glutes & Thighs (Intensified)",
+        accent: "accent-rose",
+        warmup: "5 min: jumping jacks (30 sec), hip circles, lateral leg swings, pulse squats (15 reps)",
+        exercises: [
+          { name: "Pause Squat", sets: "4 × 12", cue: "3-second hold at the bottom of each squat, then drive up — eliminates momentum and forces true strength" },
+          { name: "Single-Leg Glute Bridge", sets: "3 × 12 each", cue: "One foot flat on floor, other leg extended — drive single hip upward using one glute entirely" },
+          { name: "Bulgarian Split Squat (rear foot on chair)", sets: "3 × 10 each", cue: "Lower slowly (3 sec), front knee aligned with toes — rear foot on chair seat for elevation" },
+          { name: "Side-Lying Clam", sets: "3 × 20 each", cue: "Lie on side, knees bent, feet together — open top knee like a clamshell, pelvis stays perfectly still" },
+          { name: "Curtsy Lunge", sets: "3 × 12 each", cue: "Step back diagonally behind opposite leg and lower — targets glute medius for that rounded outer shape" },
+          { name: "Wall Sit", sets: "3 × 30 sec", cue: "Thighs parallel to floor, back flat against wall, arms out — hold and breathe deeply through the burn" },
+        ],
+        cooldown: "5 min: pigeon pose (60 sec each), lying glute stretch (30 sec each), hip flexor lunge stretch (30 sec each)"
+      },
+      {
+        title: "Day B — Chest & Upper Body (Intensified)",
+        accent: "accent-teal",
+        warmup: "5 min: arm circles, towel chest pulls (15 reps), shoulder mobility rotations",
+        exercises: [
+          { name: "Full Push-Up", sets: "4 × 8", cue: "Full plank position — lower chest completely, elbows at 45° — add 1 rep each session without fail" },
+          { name: "Close-Grip Push-Up", sets: "3 × 8", cue: "Hands directly under shoulders, elbows graze your sides — hits inner chest and triceps hardest" },
+          { name: "Decline Push-Up (feet on chair)", sets: "3 × 8", cue: "Elevating feet shifts load to upper chest — use a sturdy chair and keep core tight" },
+          { name: "Pike Push-Up", sets: "3 × 10", cue: "Inverted V shape, lower head toward floor between hands — primarily targets front shoulders and upper chest" },
+          { name: "Tricep Dip with 3-sec lowering", sets: "3 × 10", cue: "Deliberately slow the lowering phase — this is where most muscle is built (eccentric loading)" },
+          { name: "Plank with Shoulder Tap", sets: "3 × 12 each", cue: "From full plank, tap opposite shoulder while keeping hips absolutely still — core stability is the goal" },
+        ],
+        cooldown: "5 min: chest doorway stretch (30 sec), thread the needle (30 sec each), child's pose (45 sec)"
+      },
+      {
+        title: "Day C — Full Body Circuit",
+        accent: "accent-amber",
+        warmup: "5 min: jogging in place, high knees, dynamic arm swings, hip rotations",
+        exercises: [
+          { name: "Squat Jump", sets: "3 × 10", cue: "Squat down then explode upward, land softly with bent knees — builds explosive lower body power" },
+          { name: "Push-Up to T (side plank rotation)", sets: "3 × 8", cue: "After each push-up, rotate body into side plank with arm raised — works chest and obliques together" },
+          { name: "Reverse Lunge + Knee Drive", sets: "3 × 10 each", cue: "Step back into lunge, then drive that knee to chest as you rise — coordination and glute activation combined" },
+          { name: "Wide-Leg Glute Bridge Pulse", sets: "3 × 20", cue: "Feet wider than hips — pulse hips upward quickly at the top for 20 reps — intense glute + inner thigh burn" },
+          { name: "Slow Mountain Climber", sets: "3 × 20 total", cue: "Slow deliberate pace — alternate knees to chest, hold 1 sec each side — core strength focus" },
+          { name: "Superman Pulse", sets: "3 × 15", cue: "Arms and legs lifted, do small upward pulses — sustained glute and lower back endurance" },
+        ],
+        cooldown: "5 min: cat-cow (10 reps), child's pose (45 sec), downward dog (30 sec), chest opener arms wide (20 sec)"
+      }
+    ]
+  },
+  3: {
+    phase: "Peak Phase",
+    desc: "Maximum overload with slow tempos, added resistance (water bottles), and compound movements. Your body is ready — push the limits.",
+    schedule: "Monday · Tuesday · Thursday · Saturday",
+    sessions: [
+      {
+        title: "Day A — Glutes & Thighs (Advanced)",
+        accent: "accent-rose",
+        warmup: "5 min: dynamic hip rotations, lateral shuffles, jumping jacks, pulse squats (20 reps)",
+        exercises: [
+          { name: "Tempo Squat (4-1-1 count)", sets: "4 × 15", cue: "4 seconds down, 1 second hold at bottom, 1 second up — maximum time under tension = maximum growth" },
+          { name: "Single-Leg Romanian Deadlift (water bottles)", sets: "3 × 12 each", cue: "Hold bottles, hinge from hip, rear leg floats back — stretch in hamstring is the signal you're doing it right" },
+          { name: "Frog Pump", sets: "4 × 20", cue: "Lie on back, soles of feet pressed together, pump hips up rapidly — one of the best isolated glute exercises you can do at home" },
+          { name: "Lateral Lunge", sets: "3 × 12 each", cue: "Wide step sideways, push hips back and bend one knee deeply — strong inner thigh and glute medius focus" },
+          { name: "Step-Up with Knee Drive (staircase step)", sets: "3 × 15 each", cue: "Step fully onto step, drive opposite knee up at top, control the step down — add bottles for resistance" },
+          { name: "Glute Bridge with 3-sec peak squeeze", sets: "4 × 12", cue: "At the top of each bridge, hold and squeeze maximally for 3 full seconds — every rep, no shortcuts" },
+        ],
+        cooldown: "6 min: pigeon pose (90 sec each), lizard pose (45 sec each), seated forward fold (60 sec)"
+      },
+      {
+        title: "Day B — Chest & Push Strength (Advanced)",
+        accent: "accent-teal",
+        warmup: "5 min: thoracic rotations, scapular retractions (15 reps), wall angels (10 reps), arm swings",
+        exercises: [
+          { name: "Diamond Push-Up", sets: "4 × 8", cue: "Hands form a diamond shape below chest — intense inner chest and tricep activation" },
+          { name: "Archer Push-Up", sets: "3 × 6 each", cue: "One arm bends fully, the other extends sideways — unilateral chest loading for serious strength" },
+          { name: "Decline Push-Up with slow descent (feet on chair)", sets: "4 × 8", cue: "4-second descent, pause at bottom, press up — upper chest maximum load" },
+          { name: "Isometric Push-Up Hold", sets: "3 × 5", cue: "Lower to 1 inch above floor and hold 3 seconds before pressing up — builds incredible chest strength" },
+          { name: "Chest Squeeze (water bottles)", sets: "3 × 15", cue: "Arms extended forward, press bottles toward each other as if closing them — mimics cable fly motion, squeezes inner chest" },
+          { name: "Elevated Pike Push-Up (feet on chair)", sets: "3 × 10", cue: "Pike with feet elevated on chair — dramatically increases load on upper chest and front shoulders" },
+        ],
+        cooldown: "5 min: chest wall stretch (30 sec each), pec minor stretch, shoulder cross-body stretch (30 sec each)"
+      },
+      {
+        title: "Day C — Power & Compound Circuit",
+        accent: "accent-amber",
+        warmup: "6 min: full body dynamic flow — arm swings, hip circles, jump rope simulation, lateral shuffles",
+        exercises: [
+          { name: "Squat + Overhead Press (bottles)", sets: "3 × 12", cue: "Squat down, press both arms straight overhead as you rise — full body compound movement, great for calorie burn" },
+          { name: "Jump Lunge", sets: "3 × 10 each", cue: "Alternating lunges with explosive jump switch — builds lower body power and cardiovascular conditioning" },
+          { name: "Close-Grip Push-Up to Cobra", sets: "3 × 10", cue: "Push-up then flow forward into cobra stretch — combines chest strength with spinal mobility" },
+          { name: "Single-Leg Wall Sit", sets: "3 × 20 sec each", cue: "Standard wall sit position, extend one leg out — intensifies quad and glute loading dramatically" },
+          { name: "Bear Crawl (4 steps forward + 4 back)", sets: "3 × 8", cue: "Hips low, parallel to ground, core tight — full body stability and shoulder strength" },
+          { name: "Plank Hip Dip", sets: "3 × 15 each", cue: "From forearm plank, dip each hip toward the floor alternately — obliques and core stabilization" },
+        ],
+        cooldown: "7 min: yoga flow — child's pose (45 sec), cat-cow (10 reps), pigeon each side (60 sec), supine twist each side (30 sec)"
+      }
+    ]
+  }
+};
+
+const meals = [
+  {
+    time: "7:00 AM — Breakfast",
+    dot: "dot-rose",
+    name: "Masala Omelette + Whole Wheat Roti + Turmeric Milk",
+    desc: "2 eggs scrambled with onion, tomato, green chilli, and coriander. 1 whole wheat roti with ½ tsp ghee. 1 glass full-fat milk with a pinch of turmeric and honey.",
+    macro: "~480 kcal · 28g protein",
+    tip: "Prep tip: Keep chopped onions and tomatoes ready the night before. Turmeric milk can be heated in 2 minutes."
+  },
+  {
+    time: "10:00 AM — Mid-Morning Snack",
+    dot: "dot-teal",
+    name: "Kala Chana Chaat + Peanut Butter Banana",
+    desc: "½ cup boiled black chickpeas tossed with lemon juice, coriander, onion, and chaat masala. 1 banana with 1 tbsp natural peanut butter.",
+    macro: "~340 kcal · 18g protein",
+    tip: "Prep tip: Boil a batch of kala chana on Sunday and refrigerate — use throughout the week for quick snacks."
+  },
+  {
+    time: "1:00 PM — Lunch",
+    dot: "dot-amber",
+    name: "Dal + Paneer Bhurji + Rice + Curd",
+    desc: "1 cup cooked moong or masoor dal. 100g paneer bhurji (scrambled with spices and vegetables). 1 cup cooked white or brown rice. 1 small bowl of plain curd.",
+    macro: "~560 kcal · 30g protein",
+    tip: "Prep tip: Make dal and rice in one pot. Crumble paneer fresh — it takes 5 minutes on high heat."
+  },
+  {
+    time: "4:30 PM — Pre/Post Workout Snack",
+    dot: "dot-rose",
+    name: "Soya Chunk Sabzi + Banana",
+    desc: "50g dry soya chunks soaked and cooked in tomato-onion masala. Alternatively: 2 boiled eggs with a handful of roasted chana. 1 banana for fast-absorbing carbohydrates.",
+    macro: "~280 kcal · 22g protein",
+    tip: "Prep tip: Soya chunks soak in hot water in 15 minutes. Season simply with salt, pepper, and lemon for a quick protein fix."
+  },
+  {
+    time: "8:00 PM — Dinner",
+    dot: "dot-teal",
+    name: "Rajma or Kala Chana Curry + Chapati + Sabzi + Warm Milk",
+    desc: "¾ cup rajma or kala chana curry with minimal oil and full spices. 2 whole wheat chapatis with ½ tsp ghee. Mixed vegetable sabzi (palak, methi, or aloo gobi). Optional: 1 glass warm full-fat milk before bed.",
+    macro: "~420 kcal · 25g protein",
+    tip: "Prep tip: Pressure cook kala chana with onion-tomato masala — 4 whistles and it's ready. Warm milk before bed aids overnight muscle recovery."
+  }
+];
+
+const proteins = [
+  { name: "Whole Eggs", g: "13g per 2 eggs", note: "Complete protein with all amino acids. Daily staple — scrambled, boiled, or omelette form." },
+  { name: "Paneer", g: "14g per 100g", note: "Rich in casein protein — slow digesting. Bhurji, tikka, curry, or raw with spices." },
+  { name: "Kala Chana (Black Chickpea)", g: "15g per 100g cooked", note: "Excellent fiber + protein combo. Chaat, curry, or boiled with lemon and coriander." },
+  { name: "Soya Chunks", g: "26g per 50g dry", note: "Highest plant protein available. Soak 15 min in hot water, then cook in any masala." },
+  { name: "Moong Dal", g: "14g per 100g cooked", note: "Easy to digest, great for daily consumption. Dal, cheela, or sprouted for extra nutrition." },
+  { name: "Curd / Dahi", g: "10g per 200ml", note: "Probiotic + protein powerhouse. Have daily with lunch. Also good as a marinade or raita." },
+  { name: "Peanut Butter (natural)", g: "8g per 2 tbsp", note: "Calorie-dense, healthy fats. Add to banana, whole wheat roti, or mix in smoothies." },
+  { name: "Full Fat Milk", g: "8g per 250ml", note: "Convenient protein and calcium boost. Morning turmeric milk and warm bedtime milk both count." },
+];
+
+const tips = [
+  { icon: "⏰", title: "Consistency beats perfection", text: "Missing one session is completely fine. Missing one week sets you back. Aim to complete 80%+ of your planned sessions — that's 17 out of 21 workouts over 6 weeks." },
+  { icon: "😴", title: "Sleep 7–9 hours nightly", text: "Muscle is built during sleep, not during exercise. Growth hormone peaks in deep sleep stages. Prioritize this above supplements, perfect form, or anything else." },
+  { icon: "🧠", title: "Build the mind-muscle connection", text: "Before each set, consciously feel and engage the target muscle. Squeeze your glute before a bridge. Feel your chest stretch before a push-up. This neurological focus doubles effectiveness." },
+  { icon: "📈", title: "Progressive overload every week", text: "Add 1–2 reps each week, slow your tempo to 3–4 seconds on the way down, or reduce rest time by 15 seconds. Small consistent additions compound into dramatic results." },
+  { icon: "⚠️", title: "Listen to your body's signals", text: "Sharp pain or joint pain means stop and rest 2–3 days. Muscle burn and fatigue during a set is expected and healthy. Soreness 24–48 hours later means you worked well." },
+  { icon: "🕐", title: "Patience is the actual strategy", text: "At 40 kg, visible muscle changes take 8–12 weeks minimum. Trust the compound effect. Take a photo on Day 1 and again at Week 6 — the mirror and tape measure reveal what the scale hides." },
+];
+
+const progressData = [
+  { label: "Strength (push-ups, squats)", tag: "Weeks 1–2: building base", pct: 20, color: "#D4537E" },
+  { label: "Glute & thigh activation", tag: "Weeks 3–4: noticeable firmness", pct: 45, color: "#1D9E75" },
+  { label: "Visible muscle definition", tag: "Weeks 5–6: clear shape changes", pct: 70, color: "#BA7517" },
+  { label: "Overall strength improvement", tag: "End of 6 weeks: 40–60% stronger", pct: 85, color: "#7F77DD" },
+];
+
+function switchPanel(id, btn) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+function selectWeek(n, btn) {
+  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderWorkout(n);
+}
+
+function toggleCard(id) {
+  const body = document.getElementById('body-' + id);
+  const toggle = document.getElementById('toggle-' + id);
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function renderWorkout(n) {
+  const d = weekData[n];
+  let html = `
+    <div class="phase-banner">
+      <div class="phase-label">Phase: ${d.phase}</div>
+      <div class="phase-text">${d.desc}</div>
+      <div class="phase-days">Schedule: ${d.schedule}</div>
+    </div>`;
+  d.sessions.forEach((s, i) => {
+    const id = `${n}_${i}`;
+    html += `
+    <div class="workout-card">
+      <div class="wc-head" onclick="toggleCard('${id}')">
+        <div class="wc-left">
+          <div class="wc-accent ${s.accent}"></div>
+          <div>
+            <div class="wc-title">${s.title}</div>
+            <div class="wc-meta">Warm-up + ${s.exercises.length} exercises + Cool-down — tap to expand</div>
+          </div>
+        </div>
+        <div class="wc-toggle" id="toggle-${id}">▼</div>
+      </div>
+      <div class="wc-body" id="body-${id}">
+        <div class="warmup-row"><strong>Warm-up:</strong> ${s.warmup}</div>
+        <table class="exercise-table">
+          <thead>
+            <tr>
+              <th style="width:60%">Exercise</th>
+              <th style="width:16%;text-align:right">Sets × Reps</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${s.exercises.map(e => `
+            <tr>
+              <td>
+                <div class="ex-name">${e.name}</div>
+                <div class="ex-cue">${e.cue}</div>
+              </td>
+              <td style="text-align:right;padding-left:8px">
+                <span class="sets-badge">${e.sets}</span>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <div class="cooldown-row"><strong>Cool-down:</strong> ${s.cooldown}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('week-content').innerHTML = html;
+}
+
+function renderMeals() {
+  document.getElementById('meal-timeline').innerHTML = meals.map(m => `
+    <div class="meal-item">
+      <div class="meal-dot ${m.dot}"></div>
+      <div class="meal-card">
+        <div class="meal-time">${m.time}</div>
+        <div class="meal-name">${m.name}</div>
+        <div class="meal-desc">${m.desc}</div>
+        <div style="margin-top:.4rem;font-size:12px;color:var(--teal);font-style:italic">${m.tip}</div>
+        <span class="meal-macro-badge">${m.macro}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderProteins() {
+  document.getElementById('protein-grid').innerHTML = proteins.map(p => `
+    <div class="protein-card">
+      <div class="protein-name">${p.name}</div>
+      <span class="protein-g">${p.g}</span>
+      <div class="protein-note">${p.note}</div>
+    </div>
+  `).join('');
+}
+
+function renderTips() {
+  document.getElementById('tips-grid').innerHTML = tips.map(t => `
+    <div class="tip-card">
+      <div class="tip-icon">${t.icon}</div>
+      <div class="tip-title">${t.title}</div>
+      <div class="tip-text">${t.text}</div>
+    </div>
+  `).join('');
+}
+
+function renderProgress() {
+  document.getElementById('progress-bars').innerHTML = progressData.map(p => `
+    <div class="pb-item">
+      <div class="pb-header">
+        <span class="pb-label">${p.label}</span>
+        <span class="pb-tag">${p.tag}</span>
+      </div>
+      <div class="pb-track">
+        <div class="pb-fill" style="width:${p.pct}%;background:${p.color}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Initialize
+renderWorkout(1);
+renderMeals();
+renderProteins();
+renderTips();
+renderProgress();
+</script>
+</body>
+</html>
